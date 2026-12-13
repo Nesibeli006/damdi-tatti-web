@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f5ef">
+
+  <title>Damdi-Tatti — домашняя еда</title>
+
+  <meta
+    name="description"
+    content="Damdi-Tatti — домашние готовые блюда и замороженные полуфабрикаты. Закажите домашнюю еду с доставкой."
+  >
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Damdi-Tatti — главная">
+      <img
+        class="brand-logo"
+        src="images/damdi-tatti-logo.png"
+        alt="Damdi-Tatti — Вкусно, как дома"
+      >
+    </a>
+
+    <div class="topbar-actions">
+      <form class="topbar-search" id="topbarSearch" role="search" hidden>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Найти блюдо"
+          aria-label="Найти блюдо или продукт"
+          autocomplete="off"
+        >
+      </form>
+
+      <button
+        class="search-top"
+        id="searchTop"
+        type="button"
+        aria-label="Открыть поиск"
+        aria-expanded="false"
+        aria-controls="topbarSearch"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.8" cy="10.8" r="6.8"></circle>
+          <path d="m16 16 4.5 4.5"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="promo-banner" aria-label="Акция: скидка 50% на первые, вторые блюда и салаты с 00:00">
+      <img
+        src="images/discount-banner.png"
+        alt="С 00:00 скидка 50% на первые, вторые блюда и салаты"
+      >
+    </section>
+
+    <section class="catalog-section" id="catalog">
+      <div class="section-heading">
+        <span class="eyebrow">НАШ АССОРТИМЕНТ</span>
+      </div>
+
+      <!-- Переключение между готовыми блюдами и заморозкой -->
+      <div
+        class="catalog-tabs"
+        role="tablist"
+        aria-label="Каталог"
+      >
+        <button
+          class="tab active"
+          id="readyTab"
+          data-catalog="ready"
+          type="button"
+          role="tab"
+          aria-selected="true"
+        >
+          🍲 Готовые блюда
+        </button>
+
+        <button
+          class="tab"
+          id="frozenTab"
+          data-catalog="frozen"
+          type="button"
+          role="tab"
+          aria-selected="false"
+        >
+          ❄️ Заморозка
+        </button>
+      </div>
+
+      <!-- Главные категории формируются через script.js -->
+      <nav
+        class="category-chips"
+        id="categoryChips"
+        aria-label="Категории каталога"
+      ></nav>
+
+      <button
+        class="floating-cart"
+        id="floatingCart"
+        type="button"
+        aria-label="Перейти к корзине"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6"></path>
+          <circle cx="10" cy="20" r="1"></circle>
+          <circle cx="18" cy="20" r="1"></circle>
+        </svg>
+        <span class="floating-cart-count" id="cartCount">0</span>
+      </button>
+
+      <button
+        class="scroll-to-top"
+        id="scrollToTop"
+        type="button"
+        aria-label="Прокрутить наверх"
+        hidden
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 19V5"></path>
+          <path d="m5 12 7-7 7 7"></path>
+        </svg>
+      </button>
+
+      <!-- Товары и разделы категорий -->
+      <div class="product-grid" id="productGrid"></div>
+
+      <p class="empty-message hidden" id="emptyMessage">
+        Ничего не найдено.
+        Попробуйте изменить поисковый запрос.
+      </p>
+    </section>
+
+    <section class="checkout-section" id="checkoutSection">
+      <div class="checkout-heading">
+        <div>
+          <span class="eyebrow">ВАШ ЗАКАЗ</span>
+          <h2>Корзина</h2>
+        </div>
+
+        <button
+          class="text-button"
+          id="clearCart"
+          type="button"
+        >
+          Очистить
+        </button>
+      </div>
+
+      <div class="cart-layout">
+        <div class="cart-items" id="cartItems">
+          <div class="cart-empty">
+            <span aria-hidden="true">🛍️</span>
+
+            <strong>Корзина пока пустая</strong>
+
+            <p>
+              Добавьте товары из каталога — они появятся здесь.
+            </p>
+          </div>
+        </div>
+
+        <aside class="order-panel">
+          <h3>Оформление</h3>
+
+          <form id="checkoutForm">
+            <label>
+              Ваше имя
+
+              <input
+                name="name"
+                type="text"
+                placeholder="Как к вам обращаться?"
+                autocomplete="name"
+                required
+              >
+            </label>
+
+            <label>
+              Телефон
+
+              <input
+                name="phone"
+                type="tel"
+                placeholder="+7 700 000 00 00"
+                autocomplete="tel"
+                required
+              >
+            </label>
+
+            <fieldset class="delivery-options">
+              <legend>Доставка</legend>
+
+              <label class="delivery-option">
+                <input
+                  type="radio"
+                  name="delivery"
+                  value="Курьера вызову самостоятельно"
+                  required
+                >
+
+                <span>
+                  <strong>Вызову курьера сам(а)</strong>
+
+                  
+                </span>
+              </label>
+
+              <label class="delivery-option">
+                <input
+                  type="radio"
+                  name="delivery"
+                  value="Прошу Damdi-Tatti вызвать курьера"
+                  required
+                >
+
+                <span>
+                  <strong>Попросить Damdi-Tatti</strong>
+
+                 
+                </span>
+              </label>
+
+              <p class="delivery-note">
+                Оплата курьеру производится клиентом напрямую.
+                Стоимость доставки не включена в сумму заказа.
+              </p>
+            </fieldset>
+
+            <fieldset
+              class="delivery-address"
+              id="deliveryAddressFields"
+              hidden
+            >
+              <legend>Адрес доставки</legend>
+              <p class="address-hint">
+              </p>
+
+              <div class="address-fields">
+                <label class="address-field address-field-full">
+                  Улица
+
+                  <input
+                    name="addressStreet"
+                    type="text"
+                    placeholder="Название улицы"
+                    autocomplete="address-line1"
+                    data-address-required
+                    disabled
+                  >
+                </label>
+
+                <label class="address-field">
+                  Дом
+
+                  <input
+                    name="addressHouse"
+                    type="text"
+                    placeholder="Номер дома"
+                    data-address-required
+                    disabled
+                  >
+                </label>
+
+                <label class="address-field">
+                  Подъезд
+
+                  <input
+                    name="addressEntrance"
+                    type="text"
+                    placeholder="Номер подъезда"
+                    disabled
+                  >
+                </label>
+
+                <label class="address-field">
+                  Этаж
+
+                  <input
+                    name="addressFloor"
+                    type="text"
+                    placeholder="Номер этажа"
+                    disabled
+                  >
+                </label>
+
+                <label class="address-field">
+                  Квартира
+
+                  <input
+                    name="addressApartment"
+                    type="text"
+                    placeholder="Номер квартиры"
+                    autocomplete="address-line2"
+                    disabled
+                  >
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="total-row">
+              <span>Предварительная сумма</span>
+              <strong id="cartTotal">0 ₸</strong>
+            </div>
+
+            <p class="checkout-note">
+              Наличие и итоговую стоимость подтвердит менеджер.
+              Оплата — после подтверждения.
+            </p>
+
+            <button
+              class="submit-order"
+              id="submitOrder"
+              type="submit"
+            >
+              Отправить заказ в WhatsApp
+            </button>
+          </form>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div class="garnish-modal-backdrop" id="garnishModal" hidden>
+    <section
+      class="garnish-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="garnishModalTitle"
+    >
+      <div class="garnish-modal-heading">
+        <h2 id="garnishModalTitle">Выберите гарнир</h2>
+        <button
+          class="garnish-modal-close"
+          id="garnishModalClose"
+          type="button"
+          aria-label="Закрыть список гарниров"
+        >
+          &times;
+        </button>
+      </div>
+      <div class="garnish-modal-options" id="garnishModalOptions"></div>
+    </section>
+  </div>
+
+  <div class="category-notice-backdrop" id="categoryNoticeModal" hidden>
+    <section
+      class="category-notice"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="categoryNoticeText"
+    >
+      <p id="categoryNoticeText"></p>
+      <button
+        class="category-notice-button"
+        id="categoryNoticeConfirm"
+        type="button"
+      >
+        Понятно
+      </button>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
